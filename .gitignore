@@ -1,0 +1,27 @@
+# macOS system files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor / IDE temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, captures & temporary debug artifacts
+*.log
+*.har
+*.pcap
+*.pcapng
+*.tmp
+tmp/
+temp/
+captures/
+
+# Optional local tooling caches
+node_modules/
+.venv/
+__pycache__/
