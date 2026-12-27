@@ -1,0 +1,23 @@
+#!name = Jump 去广告（自用净化版）
+#!desc = 保留 Jump 开屏去广告与纯广告 SDK 域名拦截，移除原版插件中误杀美团（s3plus.meituan.net）、拼多多（images.pinduoduo.com）、淘宝（qh-material.taobao.com）的业务 CDN 拦截规则，避免跨 App 按钮与图片加载失败且无需本地 DIRECT 兜底规则。
+#!openUrl = https://apps.apple.com/app/id1529434108
+#!author = Ax767
+#!tag = 去广告
+#!homepage = https://github.com/Ax767/Loon-Plugins
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png
+#!date = 2026-12-27
+
+[Rule]
+# Jump 开屏与第三方纯广告 SDK 域名（已剔除 s3plus.meituan.net / images.pinduoduo.com / qh-material.taobao.com）
+DOMAIN, zlsdk.1rtb.net, REJECT
+DOMAIN, jp.ad.gameley.com, REJECT
+DOMAIN, toblog.ctobsnssdk.com, REJECT
+DOMAIN-SUFFIX, admobile.top, REJECT
+
+[Rewrite]
+# Jump 开屏广告接口（修复原版正则转义）
+response if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/getlaunchad\/v2$/i then response.json.jq("del(.data.adList)|.data.launchAd.showType=0")
+response if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/recommend\/ad_conf$/i then response.json.jq(".data=[]")
+
+[MITM]
+hostname = switch.jumpvg.com
