@@ -1,5 +1,5 @@
 #!name = Jump 去广告（自用净化版）
-#!desc = 保留 Jump 开屏去广告与纯广告 SDK 域名拦截，移除原版插件中误杀美团（s3plus.meituan.net）、拼多多（images.pinduoduo.com）、淘宝（qh-material.taobao.com）的业务 CDN 拦截规则，避免跨 App 按钮与图片加载失败且无需本地 DIRECT 兜底规则。
+#!desc = 拦截 Jump 开屏、详情页与首页广告接口及第三方广告 SDK；对 s3plus.meituan.net 采用仅限 Jump UA 的精准拦截，既去除 Jump 内的美团推广广告，又完全不影响美团 App 按钮与图标加载，同时避免误杀拼多多与淘宝 CDN。
 #!openUrl = https://apps.apple.com/app/id1529434108
 #!author = Ax767
 #!tag = 去广告
@@ -8,16 +8,45 @@
 #!date = 2026-12-27
 
 [Rule]
-# Jump 开屏与第三方纯广告 SDK 域名（已剔除 s3plus.meituan.net / images.pinduoduo.com / qh-material.taobao.com）
+# Jump 第三方纯广告 SDK / 竞价 / 上报域名
 DOMAIN, zlsdk.1rtb.net, REJECT
 DOMAIN, jp.ad.gameley.com, REJECT
 DOMAIN, toblog.ctobsnssdk.com, REJECT
 DOMAIN-SUFFIX, admobile.top, REJECT
+DOMAIN-SUFFIX, adworker.top, REJECT
+DOMAIN, bridgeads.massx.com, REJECT
+DOMAIN, sspapi.qingxuntech.cn, REJECT
+DOMAIN-SUFFIX, yuqncloud.com, REJECT
+DOMAIN-SUFFIX, adwanji.com, REJECT
+DOMAIN-SUFFIX, adxiuqia.com, REJECT
+DOMAIN, openapi.prosunnymob.cn, REJECT
+DOMAIN, report.dxunion.cn, REJECT
+DOMAIN, adx-api.jinmo.tech, REJECT
+DOMAIN, tracker.yiweiads.cn, REJECT
+DOMAIN, bid.jianshichuan.com, REJECT
+DOMAIN, event.mvpmob.com, REJECT
+DOMAIN, statics.leadmoad.com, REJECT
+DOMAIN, track.tapseek.cn, REJECT
+DOMAIN, eventv1.leidong.rayenergytech.com, REJECT
+DOMAIN, trk-adx.xinchuangyunhan.com, REJECT
+DOMAIN, rp.zerunjiacheng.cn, REJECT
+DOMAIN, t.maspiece.com, REJECT
+DOMAIN-SUFFIX, dhsz.cn, REJECT
+DOMAIN, track.yanxinbloom.com, REJECT
+DOMAIN, outservice.v1.zadervice.com, REJECT
+DOMAIN, r.ibluefrog.com, REJECT
+DOMAIN, image.adanxing.com, REJECT
+
+# 仅在 Jump 内拦截美团 CDN 广告素材（配合 MITM 按 User-Agent 隔离，不影响美团 App / 小程序）
+AND, ((DOMAIN, s3plus.meituan.net), (USER-AGENT, "Jump*")), REJECT
 
 [Rewrite]
-# Jump 开屏广告接口（修复原版正则转义）
+# Jump 开屏与推荐广告配置
 response if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/getlaunchad\/v2$/i then response.json.jq("del(.data.adList)|.data.launchAd.showType=0")
 response if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/recommend\/ad_conf$/i then response.json.jq(".data=[]")
 
+# Jump 帖子详情页 / 游戏详情页 / 首页与弹窗广告位接口
+request if ${url} ~= /^https?:\/\/switch\.jumpvg\.com\/jump\/(ad\/(cag\/detail|home\/screen|game\/(dialog|screen\/full)|kiko_down_page\/conf)|getdetailad|findGame\/advert)/i then reject_dict(200)
+
 [MITM]
-hostname = switch.jumpvg.com
+hostname = switch.jumpvg.com, s3plus.meituan.net
