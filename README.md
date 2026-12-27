@@ -18,3 +18,15 @@
 - **使用建议**：
   - 安装本插件后，请在 Loon 中**停用原有 `酷安去广告` 插件**（以及避免与 `墨鱼去开屏2.0` 的酷安规则叠跑），防止冲突与卡死。
   - 停用或删除本插件后，所有域名拦截规则、重写与脚本均会一并失效，无本地残留。
+
+### 2. Jump 去广告（自用净化版）
+
+- **插件链接**：`https://raw.githubusercontent.com/Ax767/Loon-Plugins/main/Jump/Jump_Remove_Ads.lpx`
+- **主要特性**：
+  - 完整保留原版 `Jump去广告` 的开屏重写规则（`switch.jumpvg.com/jump/getlaunchad/v2` 与 `/jump/recommend/ad_conf`，并修正了原版正则中 `https:?` 与未转义 `.` 的写法）及纯广告 SDK 域名拦截（`zlsdk.1rtb.net`、`jp.ad.gameley.com`、`toblog.ctobsnssdk.com`、`admobile.top`）。
+  - 剔除了原版 `[Rule]` 中全局拦截的 3 个跨 App 业务 CDN 域名，彻底避免误杀其他 App 的按钮图标与图片素材：
+    - `s3plus.meituan.net`（美团对象存储 CDN，托管美团 App/小程序按钮切图与字体）
+    - `images.pinduoduo.com`（拼多多图片 CDN）
+    - `qh-material.taobao.com`（淘宝素材 CDN）
+- **使用建议**：
+  - 安装本插件后，请在 Loon 中**停用原有 `Jump去广告` 插件**，即可删除本地为绕过误杀添加的 3 条 `DIRECT` 自定义规则（`s3plus.meituan.net`、`images.pinduoduo.com`、`qh-material.taobao.com`），实现零本地残留。
