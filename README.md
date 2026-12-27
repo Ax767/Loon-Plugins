@@ -23,10 +23,8 @@
 
 - **插件链接**：`https://raw.githubusercontent.com/Ax767/Loon-Plugins/main/Jump/Jump_Remove_Ads.lpx`
 - **主要特性**：
-  - 完整保留原版 `Jump去广告` 的开屏重写规则（`switch.jumpvg.com/jump/getlaunchad/v2` 与 `/jump/recommend/ad_conf`，并修正了原版正则中 `https:?` 与未转义 `.` 的写法）及纯广告 SDK 域名拦截（`zlsdk.1rtb.net`、`jp.ad.gameley.com`、`toblog.ctobsnssdk.com`、`admobile.top`）。
-  - 剔除了原版 `[Rule]` 中全局拦截的 3 个跨 App 业务 CDN 域名，彻底避免误杀其他 App 的按钮图标与图片素材：
-    - `s3plus.meituan.net`（美团对象存储 CDN，托管美团 App/小程序按钮切图与字体）
-    - `images.pinduoduo.com`（拼多多图片 CDN）
-    - `qh-material.taobao.com`（淘宝素材 CDN）
+  - 覆盖 Jump 开屏广告（`/jump/getlaunchad/v2`、`/jump/recommend/ad_conf`）及站内帖子详情/游戏详情/首页/弹窗广告位（`/jump/ad/cag/detail`、`/jump/getdetailad`、`/jump/findGame/advert`、`/jump/ad/home/screen*`、`/jump/ad/game/*`、`/jump/ad/kiko_down_page/conf`）。
+  - 补全 Jump 实测触发的第三方纯广告 SDK / 竞价域名（含 `adworker.top`、`bridgeads.massx.com`、`yuqncloud.com`、`adwanji.com`、`sspapi.qingxuntech.cn` 等）。
+  - 剔除原版对 `s3plus.meituan.net`、`images.pinduoduo.com`、`qh-material.taobao.com` 的全局封杀，改为对 `s3plus.meituan.net` 仅按 `USER-AGENT, "Jump*"` 精准拦截（配合 MITM），既拦掉 Jump 内的美团推广素材，又完全不影响美团 App / 小程序的按钮图标加载，且无需任何本地 `DIRECT` 兜底规则。
 - **使用建议**：
-  - 安装本插件后，请在 Loon 中**停用原有 `Jump去广告` 插件**，即可删除本地为绕过误杀添加的 3 条 `DIRECT` 自定义规则（`s3plus.meituan.net`、`images.pinduoduo.com`、`qh-material.taobao.com`），实现零本地残留。
+  - 安装本插件后，请在 Loon 中**删除或停用原有 `Jump去广告` 插件**，并可清理本地用于绕过误杀的 3 条 `DIRECT` 规则，实现零本地残留。
