@@ -5,22 +5,24 @@
 #!tag = 去广告
 #!homepage = https://github.com/Ax767/Loon-Plugins
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CoolApk.png
+#!select = 京东营销SDK策略
 #!date = 2026-12-27
 
 [Argument]
-ad_sdk_policy = select, "REJECT", "DIRECT", type = string, tag = 第三方广告/归因 SDK 策略, desc = 广点通 TCP 回退(sdkquic.e.qq.com)、数盟(idfa2.shuzilm.cn)、上报(iuni.telecome.cn)
-jd_sdk_policy = select, "DIRECT", "REJECT", type = string, tag = 京东营销 SDK 策略, desc = dg.k.jd.com 与 dgstatic.jd.com（默认放行，选 REJECT 拦截，可能影响少数跳京东商品链接）
 block_hot_search = switch, true, type = boolean, tag = 屏蔽搜索页热搜, desc = 拦截 /v6/search?type=hotSearch 热搜榜单
 hide_kupin = switch, true, type = boolean, tag = 隐藏发现页「酷品」, desc = 隐藏发现页顶部栏的「酷品」入口
 filter_related = switch, true, type = boolean, tag = 过滤底部相关推荐广告, desc = 过滤帖子详情底部 /v6/feed/relatedRecommendList 中的广告卡片
 filter_search_ads = switch, true, type = boolean, tag = 过滤搜索结果页广告, desc = 过滤 /v6/search 返回列表中的赞助/推广卡片
 
 [Rule]
-DOMAIN, sdkquic.e.qq.com, ${ad_sdk_policy}
-DOMAIN, idfa2.shuzilm.cn, ${ad_sdk_policy}
-DOMAIN, iuni.telecome.cn, ${ad_sdk_policy}
-DOMAIN, dg.k.jd.com, ${jd_sdk_policy}
-DOMAIN, dgstatic.jd.com, ${jd_sdk_policy}
+# 广点通 TCP 回退、数盟归因、设备上报（随插件启停）
+DOMAIN, sdkquic.e.qq.com, REJECT
+DOMAIN, idfa2.shuzilm.cn, REJECT
+DOMAIN, iuni.telecome.cn, REJECT
+
+# 京东营销 SDK（走插件默认策略：默认建议 DIRECT，如需拦截可在插件策略选 REJECT）
+DOMAIN, dg.k.jd.com
+DOMAIN, dgstatic.jd.com
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch/i && ${block_hot_search} == true then reject_dict(200)
